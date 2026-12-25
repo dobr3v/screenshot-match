@@ -1,6 +1,6 @@
 # Current tasks
-- [x] Create the Bulgarian storefront using the owner’s three photos.
-- [x] Apply the Shop4You name throughout.
-- [x] Implement and test order calculation, validation, upsell and confirmation.
-- [x] Verify desktop and mobile presentation.
-- [ ] Live delivery awaits the owner's WEBHOOK_URL.
+- [x] Update upsell to €15.99 and Econt inspection-only copy.
+- [x] Require email and searchable real Bulgarian Econt offices.
+- [x] Connect Formspree and send one clearly labeled test order.
+- [x] Verify calculations, validation, office selection and delivery responses.
+- [ ] Inbox receipt awaits the owner’s confirmation after the test.
