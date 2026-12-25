@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start with the storefront at src/routes/index.tsx; keep client-safe order schemas and calculations in src/lib/order.ts so browser and server share the same rules.
+- Submit orders only after the upsell decision through a validated server function; keep the webhook destination server-side and clearly distinguish unconfigured demonstrations from delivered orders.

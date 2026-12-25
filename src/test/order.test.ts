@@ -1,0 +1,13 @@
+import { describe, it, expect } from 'vitest';
+import { calculateTotal, normalizeOrder, orderSchema } from '../lib/order';
+const order = { name: 'Мария Иванова', phone: '0888123456', address: 'София, офис Еконт Център', note: '', message: 'С обич!', quantity: 1, card: false, wrapping: false, upsell: false, orderId: 'S4Y-AB123456' };
+describe('Gift order rules', () => {
+  it('costs €20 per set and recalculates quantity', () => { expect(calculateTotal(order)).toBe(20); expect(calculateTotal({...order, quantity: 3})).toBe(60); });
+  it('adds €3 once for a card', () => { expect(calculateTotal({...order, quantity: 2, card: true})).toBe(43); });
+  it('adds €2 once for wrapping', () => { expect(calculateTotal({...order, wrapping: true})).toBe(22); });
+  it('adds €14 for the single upsell', () => { expect(calculateTotal({...order, card: true, wrapping: true, upsell: true})).toBe(39); });
+  it('requires a full name', () => { expect(orderSchema.safeParse({...order, name: ''}).success).toBe(false); expect(orderSchema.safeParse({...order, name: 'Мария'}).success).toBe(false); });
+  it('requires a valid phone', () => { expect(orderSchema.safeParse({...order, phone: ''}).success).toBe(false); expect(orderSchema.safeParse({...order, phone: 'abc12345678'}).success).toBe(false); });
+  it('requires a delivery address', () => { expect(orderSchema.safeParse({...order, address: ''}).success).toBe(false); expect(orderSchema.safeParse(order).success).toBe(true); });
+  it('does not send an unselected card message', () => { expect(normalizeOrder(order).message).toBe(''); expect(normalizeOrder({...order, card:true}).message).toBe('С обич!'); });
+});
