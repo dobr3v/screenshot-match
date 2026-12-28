@@ -3,4 +3,7 @@
 - [x] Require email and searchable real Bulgarian Econt offices.
 - [x] Connect Formspree and send one clearly labeled test order.
 - [x] Verify calculations, validation, office selection and delivery responses.
-- [ ] Inbox receipt awaits the owner’s confirmation after the test.
+- [x] Inbox receipt confirmed by the owner (S4Y-7257DF2B).
+- [x] Send a second test order through the live page.
+- [x] Verify typed office search narrows to the typed city.
+- [ ] Commit the finished changes.
