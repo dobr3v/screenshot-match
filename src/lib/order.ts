@@ -16,7 +16,7 @@ export const orderSchema = z.object({
 });
 export type Order = z.infer<typeof orderSchema>;
 export function calculateTotal(order: Pick<Order, 'quantity' | 'card' | 'wrapping' | 'upsell'>) {
-  return (order.quantity * 2000 + (order.card ? 300 : 0) + (order.wrapping ? 200 : 0) + (order.upsell ? 1599 : 0)) / 100;
+  return (order.quantity * 1999 + (order.card ? 300 : 0) + (order.wrapping ? 200 : 0) + (order.upsell ? 1599 : 0)) / 100;
 }
 export function normalizeOrder(order: Order): Order {
   return { ...order, message: order.card ? order.message : '' };
