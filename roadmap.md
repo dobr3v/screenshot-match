@@ -6,4 +6,6 @@
 - [x] Inbox receipt confirmed by the owner (S4Y-7257DF2B).
 - [x] Send a second test order through the live page.
 - [x] Verify typed office search narrows to the typed city.
-- [ ] Commit the finished changes.
+- [x] Commit the finished changes.
+
+- [ ] Turn the roses horizontally and present their image at 16:3.
