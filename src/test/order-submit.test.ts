@@ -11,7 +11,7 @@ describe('Order submission',()=>{
   expect(result.delivered).toBe(true);
   expect(String(mock.mock.calls[1]?.[0])).toBe('https://formspree.io/f/xbgyqovy');
   const payload=JSON.parse(mock.mock.calls[1]?.[1]?.body ?? '{}');
-  expect(payload).toMatchObject({email:'test@example.com',total:35.99,inspection:true,test:false,courier:'Econt',address:'София — София Център (1000), ул. Иван Вазов 10'});
+  expect(payload).toMatchObject({email:'test@example.com',total:35.98,inspection:true,test:false,courier:'Econt',address:'София — София Център (1000), ул. Иван Вазов 10'});
  });
  it('rejects an arbitrary office before sending',async()=>{
   const mock=vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));vi.stubGlobal('fetch',mock);

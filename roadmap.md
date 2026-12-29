@@ -9,3 +9,5 @@
 - [x] Commit the finished changes.
 
 - [ ] Turn the roses horizontally and present their image at 16:3.
+- [x] Repair the missing image references and restore the preview.
+- [x] Show the necklace in silver instead of gold.
